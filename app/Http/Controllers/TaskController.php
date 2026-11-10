@@ -20,13 +20,17 @@ class TaskController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-   public function index()
+    public function index()
     {
         $tasks = Task::where('status', false)
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return view('tasks.index', compact('tasks'));
+        $doneTasks = Task::where('status', true)
+            ->orderBy('updated_at', 'desc')
+            ->get();
+
+        return view('tasks.index', compact('tasks', 'doneTasks'));
     }
 
     /**
@@ -54,7 +58,9 @@ class TaskController extends Controller
             'status' => false,
         ]);
 
-        return redirect()->route('tasks.index');
+        return redirect()
+        ->route('tasks.index')
+        ->with('message', 'タスクを追加しました。');
     }
 
     /**
@@ -96,7 +102,9 @@ class TaskController extends Controller
         $task->name = $validated['name'];
         $task->save();
 
-        return redirect()->route('tasks.index');
+        return redirect()
+        ->route('tasks.index')
+        ->with('message', 'タスクを更新しました。');
     }
 
     /**
@@ -105,9 +113,14 @@ class TaskController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+   public function destroy($id)
     {
-        //
+        $task = Task::findOrFail($id);
+        $task->delete();
+
+        return redirect()
+        ->route('tasks.index')
+        ->with('message', 'タスクを削除しました。');
     }
     public function complete($id)
     {
@@ -115,7 +128,9 @@ class TaskController extends Controller
         $task->status = true;
         $task->save();
 
-        return redirect()->route('tasks.index');
+         return redirect()
+        ->route('tasks.index')
+        ->with('message', 'タスクを完了にしました。');
     }
 
 
@@ -125,8 +140,10 @@ class TaskController extends Controller
         $task = Task::findOrFail($id);
         $task->status = false;
         $task->save();
-
-        return redirect()->route('tasks.index');
+        return redirect()
+        ->route('tasks.index')
+        ->with('message', '未完了に戻す。');
+         
     }
 }
 
