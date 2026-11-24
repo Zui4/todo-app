@@ -8,6 +8,7 @@
     <div class="card">
          <p >登録日時{{ $task->created_at}}</p>
          <p >最終更新日時{{ $task->updated_at}}</p>
+         <input type="date" name="due_date">
         <form action="{{ route('tasks.update', $task->id) }}" method="post">
             @csrf
             @method('PUT')

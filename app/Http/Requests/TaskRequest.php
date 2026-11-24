@@ -4,41 +4,33 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-use App\Http\Requests\TaskRequest; 
-
+use Illuminate\Foundation\Http\FormRequest;use App\Http\Requests\TaskRequest; 
 class TaskRequest extends FormRequest
 {
     /**
      * このリクエストを実行してよいか（今回は全員 OK）
      */
-    public function authorize(): bool
+   public function store(TaskRequest $request): RedirectResponse
     {
-        return true;
+        Task::create([
+            'name'   => $request->validated('name'),
+            'status' => false,
+        ]);
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('message', 'タスクを追加しました。');
     }
 
-    /**
-     * バリデーションルール
-     *
-     * @return array<string, string>
-     */
-    public function rules(): array
+    public function update(TaskRequest $request, Task $task): RedirectResponse
     {
-        return [
-            'name' => 'required|max:100',
-        ];
+        $task->name = $request->validated('name');
+        $task->save();
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('message', 'タスクを更新しました。');
     }
 
-    /**
-     * エラーメッセージ
-     *
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        return [
-            'name.required' => 'タスク名を入力してください。',
-            'name.max'      => 'タスク名は100文字以内で入力してください。',
-        ];
-    }
+
 }
