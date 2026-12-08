@@ -56,11 +56,13 @@ class TaskController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate($this->rules, $this->messages);
+        
 
         Task::create([
-            'name'   => $validated['name'],
+            'name'   => $request->validated('name'),
+            'due_date'   => $request->validated('due_date'),
             'status' => false,
+
         ]);
 
         return redirect()

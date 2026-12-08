@@ -15,6 +15,7 @@ class TaskRequest extends FormRequest
         Task::create([
             'name'   => $request->validated('name'),
             'status' => false,
+            'due_date' => 'nullable|date'
         ]);
 
         return redirect()

@@ -6,10 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
+   /**
      * Run the migrations.
      *
-     * @return void
+     * @return void 
      */
  public function up()
 {
@@ -17,7 +17,11 @@ return new class extends Migration
         $table->date('due_date')->nullable()->after('name');
     });
 }
-
+/**
+     * Run the migrations.
+     *
+     * @return void 
+     */
 public function down()
 {
     Schema::table('tasks', function (Blueprint $table) {
