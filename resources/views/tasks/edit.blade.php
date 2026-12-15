@@ -12,6 +12,7 @@
         <form action="{{ route('tasks.update', $task->id) }}" method="post">
             @csrf
             @method('PUT')
+             <input type="date" name="due_date" value="{{ old('due_date', $task->due_date?->format('Y-m-d')) }}">
 
             <input type="text" name="name" value="{{ old('name', $task->name) }}">
             @error('name')

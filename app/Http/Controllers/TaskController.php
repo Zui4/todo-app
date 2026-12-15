@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-namespace App\Http\Controllers;
+
 
 use Illuminate\Http\Request;
 use App\Models\Task;
@@ -55,21 +55,22 @@ class TaskController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request): RedirectResponse
-    {
-        
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'due_date' => 'required|date',
+    ]);
 
-        Task::create([
-            'name'   => $request->validated('name'),
-            'due_date'   => $request->validated('due_date'),
-            'status' => false,
+    Task::create([
+        'name' => $validated['name'],
+        'due_date' => $validated['due_date'],
+        'status' => false,
+    ]);
 
-        ]);
-
-        return redirect()
+    return redirect()
         ->route('tasks.index')
         ->with('message', 'タスクを追加しました。');
-    }
-
+}
     /**
      * Display the specified resource.
      *
@@ -104,17 +105,21 @@ class TaskController extends Controller
     /**
      * PUT /tasks/{task}  編集内容の保存
      */
-    public function update(Request $request, Task $task): RedirectResponse
-    {
-        $validated = $request->validate($this->rules, $this->messages);
+   public function update(Request $request, Task $task): RedirectResponse
+{
+    $validated = $request->validate([
+        'name' => 'required|max:100',
+        'due_date' => 'required|date',
+    ], $this->messages);
 
-        $task->name = $validated['name'];
-        $task->save();
+    $task->name = $validated['name'];
+    $task->due_date = $validated['due_date'];
+    $task->save();
 
-        return redirect()
-            ->route('tasks.index')
-            ->with('message', 'タスクを更新しました。');
-    }
+    return redirect()
+        ->route('tasks.index')
+        ->with('message', 'タスクを更新しました。');
+}
 
 
     /**
